@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Universal Encoder/Decoder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Universal Encoder / Decoder</h1>
+    <h3>---By Mihir Soman</h3>
+
+    <textarea id="inputText" placeholder="Enter your text here..."></textarea>
+
+    <!-- 🔑 Key Inputs -->
+    <input type="text" id="keyInput" placeholder="Key (e.g., password, Caesar shift)">
+    <input type="text" id="publicKeyInput" placeholder="Public Key (optional)">
+    <input type="text" id="privateKeyInput" placeholder="Private Key (optional)">
+
+    <div class="panels">
+        <!-- 🔹 Encoding Section -->
+        <div class="panel">
+            <h2>Encoding</h2>
+            <select id="encodeAlgorithm">
+                <option value="base16">Base16</option>
+                <option value="base32">Base32</option>
+                <option value="base58">Base58</option>
+                <option value="base64">Base64</option>
+                <option value="base91">Base91</option>
+                <option value="base122">Base122</option>
+                <option value="base2048">Base2048</option>
+                
+                <option value="url">URL Encode/Decode</option>
+                <option value="hex">Hex</option>
+                <option value="binary">Binary</option>
+
+                <!-- Text Transforms -->
+                <option value="reverse">Reversed</option>
+                <option value="rot13">ROT13</option>
+                <option value="ascii">ASCII</option>
+                <option value="leet">LeetSpeak</option>
+                <option value="morse">Morse Code</option>
+
+                <!-- Ciphers -->
+                <option value="caesar">Caesar Cipher</option>
+                <option value="vigenere">Vigenère Cipher</option>
+                <option value="playfair">Playfair Cipher</option>
+                <option value="hill">Hill Cipher</option>
+                <option value="railfence">Rail Fence Cipher</option>
+                <option value="baconian">Baconian Cipher</option>
+                <option value="otp">One Time Pad Cipher</option>
+                <option value="zigzag">ZigZag Cipher</option>
+                <option value="a1z26">A1Z26 (Standard)</option>
+                <option value="a1z26_advanced">A1Z26 (Advanced)</option>
+                
+                <!-- Hashes -->
+                <option value="md5">MD5</option>
+                <option value="sha1">SHA1</option>
+                <option value="sha224">SHA224</option>
+                <option value="sha256">SHA256</option>
+                <option value="sha384">SHA384</option>
+                <option value="sha512">SHA512</option>
+                <option value="sha3_256">SHA3-256</option>
+                <option value="ripemd160">RIPEMD160</option>
+                <option value="crc16">CRC16</option>
+                <option value="crc32">CRC32</option>
+                <option value="hmac">HMAC (SHA256)</option>
+                <option value="hkdf">HKDF</option>
+
+                <!-- Cryptography -->
+                <option value="aes">AES</option>
+            <!--<option value="rsa">RSA</option>
+                <option value="ecc">ECC</option>
+                <option value="dsa">DSA</option> -->
+                <option value="dh">Diffie-Hellman</option>
+            </select>
+            <button onclick="run('encode')">Encode</button>
+            <button onclick="tryAll('encode')">Try All</button>
+        </div>
+
+        <!--  Decoding Section -->
+        <div class="panel">
+            <h2>Decoding</h2>
+            <select id="decodeAlgorithm">
+                <option value="base16">Base16</option>
+                <option value="base32">Base32</option>
+                <option value="base58">Base58</option>
+                <option value="base64">Base64</option>
+                <option value="base91">Base91</option>
+                <option value="base122">Base122</option>
+                <option value="base2048">Base2048</option>
+
+                <option value="url">URL Encode/Decode</option>
+                <option value="hex">Hex</option>
+                <option value="binary">Binary</option>
+
+                <!-- Text Transforms -->
+                <option value="reverse">Reversed</option>
+                <option value="rot13">ROT13</option>
+                <option value="ascii">ASCII</option>
+                <option value="leet">LeetSpeak</option>
+                <option value="morse">Morse Code</option>
+
+                <!-- Ciphers -->
+                <option value="caesar">Caesar Cipher</option>
+                <option value="vigenere">Vigenère Cipher</option>
+                <option value="playfair">Playfair Cipher</option>
+                <option value="hill">Hill Cipher</option>
+                <option value="railfence">Rail Fence Cipher</option>
+                <option value="baconian">Baconian Cipher</option>
+                <option value="otp">One Time Pad Cipher</option>
+                <option value="zigzag">ZigZag Cipher</option>
+                <option value="a1z26">A1Z26 (Standard)</option>
+                <option value="a1z26_advanced">A1Z26 (Advanced)</option>
+
+
+
+                <!-- Cryptography -->
+                <option value="aes">AES</option>
+          <!--  <option value="rsa">RSA</option>
+                <option value="ecc">ECC</option>
+                <option value="dsa">DSA</option> -->
+                <option value="dh">Diffie-Hellman</option>
+            </select>
+            <button onclick="run('decode')">Decode</button>
+            <button onclick="tryAll('decode')">Try All</button>
+        </div>
+    </div>
+
+    <pre id="output"></pre>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

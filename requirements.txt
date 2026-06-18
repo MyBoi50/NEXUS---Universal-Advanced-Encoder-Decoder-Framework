@@ -1,0 +1,14 @@
+ flask
+flask-cors
+pycryptodome
+crcmod
+fastapi
+uvicorn
+python-multipart
+base58
+requests
+base2048
+base91
+numpy
+pandas
+base122
